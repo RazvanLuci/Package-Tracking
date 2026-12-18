@@ -1,0 +1,37 @@
+flowchart LR
+    CUS(["Customer<br/>sender / recipient"])
+    OPS(["Operator<br/>dispatcher"])
+    COU(["Courier"])
+    SYS(["Server scheduler"])
+
+    subgraph System["Package Tracking System"]
+        U1["Track a parcel by code"]
+        U2["View my parcels, filtered by status"]
+        U3["Receive live notifications"]
+        U4["Pay for a parcel"]
+        U5["Ask the AI assistant"]
+        U6["Register / edit / delete a parcel"]
+        U7["Manage customers, couriers,<br/>vehicles, warehouses"]
+        U8["Assign parcel to courier + vehicle"]
+        U9["Search and filter parcels"]
+        U10["View dashboard statistics"]
+        U11["Update parcel status"]
+        U12["View courier workload"]
+        U13["Detect late parcels<br/>and send alerts"]
+    end
+
+    CUS --> U1
+    CUS --> U2
+    CUS --> U3
+    CUS --> U4
+    CUS --> U5
+    OPS --> U6
+    OPS --> U7
+    OPS --> U8
+    OPS --> U9
+    OPS --> U10
+    OPS --> U12
+    OPS --> U5
+    COU --> U11
+    COU --> U2
+    SYS --> U13

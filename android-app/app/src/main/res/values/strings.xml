@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Package Tracking</string>
+    <string name="tab_track">Urmărire</string>
+    <string name="tab_mine">Coletele mele</string>
+    <string name="tab_live">Live</string>
+</resources>

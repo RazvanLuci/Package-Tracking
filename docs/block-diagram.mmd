@@ -1,0 +1,27 @@
+flowchart LR
+    subgraph Clients
+        WEB["Web frontend<br/>Vue 3 + Vuetify"]
+        MOB["Mobile app<br/>Android / Kotlin"]
+    end
+    subgraph Server["Server - Spring Boot (Java)"]
+        REST["REST controllers<br/>/api/..."]
+        SVC["Services<br/>business rules, state machine"]
+        WS["WebSocket / STOMP<br/>/ws  -  /topic/..."]
+        SCH["Scheduler<br/>late parcels check"]
+        CHAT["Chatbot service"]
+        JPA["Spring Data JPA<br/>Hibernate"]
+    end
+    DB[("MySQL<br/>9 tables")]
+    AI["Ollama<br/>local LLM"]
+
+    WEB -- "HTTP / JSON" --> REST
+    MOB -- "HTTP / JSON" --> REST
+    WS -. "push events" .-> WEB
+    WS -. "push events" .-> MOB
+    REST --> SVC
+    SCH --> SVC
+    SVC --> JPA --> DB
+    SVC --> WS
+    REST --> CHAT
+    CHAT -- "reads data" --> SVC
+    CHAT -- "HTTP /api/generate" --> AI

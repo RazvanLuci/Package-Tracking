@@ -1,0 +1,89 @@
+erDiagram
+    CUSTOMERS ||--o{ PARCELS : "sends (sender_id)"
+    CUSTOMERS ||--o{ PARCELS : "receives (recipient_id)"
+    WAREHOUSES ||--o{ PARCELS : "origin"
+    PARCELS ||--o{ TRACKING_EVENTS : "has history"
+    PARCELS ||--o{ DELIVERIES : "delivered by"
+    COURIERS ||--o{ DELIVERIES : "performs"
+    VEHICLES ||--o{ DELIVERIES : "used in"
+    PARCELS ||--o{ PAYMENTS : "paid by"
+    CUSTOMERS ||--o{ NOTIFICATIONS : "receives"
+    PARCELS ||--o{ NOTIFICATIONS : "about"
+
+    CUSTOMERS {
+        bigint id PK
+        string name
+        string email UK
+        string phone
+        string address
+        string city
+    }
+    WAREHOUSES {
+        bigint id PK
+        string name
+        string city
+        string address
+    }
+    COURIERS {
+        bigint id PK
+        string name
+        string phone
+        string email
+        string status
+    }
+    VEHICLES {
+        bigint id PK
+        string plate_number UK
+        string vehicle_type
+        double capacity_kg
+        boolean active
+    }
+    PARCELS {
+        bigint id PK
+        string tracking_number UK
+        string description
+        double weight_kg
+        string status
+        decimal price
+        string destination_address
+        string destination_city
+        datetime created_at
+        datetime delivered_at
+        date expected_delivery
+        bigint sender_id FK
+        bigint recipient_id FK
+        bigint origin_warehouse_id FK
+    }
+    TRACKING_EVENTS {
+        bigint id PK
+        bigint parcel_id FK
+        string status
+        string location
+        string note
+        datetime occurred_at
+    }
+    DELIVERIES {
+        bigint id PK
+        bigint parcel_id FK
+        bigint courier_id FK
+        bigint vehicle_id FK
+        datetime scheduled_at
+        datetime completed_at
+        string status
+    }
+    PAYMENTS {
+        bigint id PK
+        bigint parcel_id FK
+        decimal amount
+        string payment_method
+        datetime paid_at
+    }
+    NOTIFICATIONS {
+        bigint id PK
+        bigint customer_id FK
+        bigint parcel_id FK
+        string notification_type
+        string message
+        datetime created_at
+        boolean seen
+    }

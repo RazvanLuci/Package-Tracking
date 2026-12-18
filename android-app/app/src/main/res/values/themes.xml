@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.PackageTracking" parent="Theme.Material3.Light.DarkActionBar" />
+</resources>

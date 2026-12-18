@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> CREATED
+    CREATED --> ASSIGNED: assign
+    CREATED --> CANCELLED
+    ASSIGNED --> IN_TRANSIT
+    ASSIGNED --> CANCELLED
+    IN_TRANSIT --> OUT_FOR_DELIVERY
+    OUT_FOR_DELIVERY --> DELIVERED
+    OUT_FOR_DELIVERY --> FAILED
+    FAILED --> ASSIGNED: re-assign
+    FAILED --> CANCELLED
+    DELIVERED --> [*]
+    CANCELLED --> [*]

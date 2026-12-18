@@ -1,0 +1,38 @@
+sequenceDiagram
+    autonumber
+    actor Op as Operator (web)
+    actor Cu as Customer (mobile)
+    participant API as REST API
+    participant S as ParcelService
+    participant DB as MySQL
+    participant WS as WebSocket broker
+
+    Note over Op,WS: Use case - a parcel is created, assigned and delivered
+    Op->>API: POST /api/packages
+    API->>S: create(request)
+    S->>DB: save parcel (CREATED) + tracking event
+    S->>DB: save notifications for sender and recipient
+    S-->>API: ParcelResponse (trackingNumber)
+    API-->>Op: 201 Created
+    WS-->>Cu: push "Parcel PT-XXXX registered"
+
+    Op->>API: POST /api/packages/{id}/assign
+    API->>S: assign(id)
+    S->>DB: pick least loaded courier + vehicle with enough capacity
+    S->>DB: save delivery, status ASSIGNED, event, notifications
+    API-->>Op: 200 OK
+    WS-->>Cu: push "Parcel taken by courier"
+
+    Op->>API: POST /api/packages/{id}/status (DELIVERED)
+    API->>S: updateStatus(id, DELIVERED)
+    alt transition allowed
+        S->>DB: update parcel + delivery, add event, notifications
+        API-->>Op: 200 OK
+        WS-->>Cu: push "Parcel delivered"
+    else transition not allowed
+        S-->>API: ConflictException
+        API-->>Op: 409 Conflict
+    end
+
+    Cu->>API: GET /api/packages/track/PT-XXXX
+    API-->>Cu: details, courier, timeline, progress
